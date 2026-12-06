@@ -3,3 +3,5 @@
 /frontend/dist
 *.db
 *.enc
+*.7z
+*.zip

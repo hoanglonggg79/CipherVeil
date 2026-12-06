@@ -18,11 +18,9 @@ futures-util = "0.3"
 getrandom = "0.4"
 hex = "0.4"
 hkdf = "0.12"
-ring = "0.17"
 rusqlite = { version = "0.39", default-features = false, features = ["bundled", "serialize"] }
 safelog = "0.10"
 sha2 = "0.10"
-sqlx = { version = "0.9", default-features = false, features = ["sqlite", "runtime-tokio", "tls-native-tls"] }
 thiserror = "2"
 tokio = { version = "1", features = ["full"] }
 tor-cell = "0.47"
@@ -36,6 +34,12 @@ zeroize = { version = "1.9", features = ["derive"] }
 
 [dev-dependencies]
 tempfile = "3"
+
+[profile.dev.build-override]
+debug = false
+
+[profile.dev.package.libsqlite3-sys]
+debug = false
 
 [profile.release]
 strip = true
